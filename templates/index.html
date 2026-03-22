@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>🎣 Всё о Наживках</h1>
+    <div class="baits-grid">
+        {% for bait in baits %}
+        <a href="/bait_detail?id={{ bait.id }}" style="text-decoration: none;">
+            <div class="bait-card">
+                <div class="photo-frame">
+                    <img src="{{ url_for('static', filename='images/' + bait.image) }}" alt="{{ bait.name }}">
+                </div>
+                <h3>{{ bait.name }}</h3>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+{% endblock %}
